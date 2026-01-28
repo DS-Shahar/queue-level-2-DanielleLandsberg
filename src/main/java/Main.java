@@ -231,3 +231,92 @@ System.out.println(ex4(q2, q3));
 
 }
 }
+/////////////////////////////////////////////////////////////////
+//
+import java.util.*;
+public class Main
+{
+	static Scanner reader = new Scanner(System.in);
+/*public static void printEven(BinNode<Integer> t) {
+    if (t==null)
+    return;
+    
+if(t.getValue()%2==0&&(!t.hasLeft()||t.getLeft().getValue()%2==0)&&(!t.hasRight()||t.getRight().getValue()%2==0)) {
+    System.out.println(t.getValue());
+}
+printEven(t.getLeft(t));
+printEven();
+}*/
+public static int countInRange(BinNode<Double> root) { //O(n) //12
+    if (root == null) {
+        return 0;
+    }
+
+    int result = 0;
+
+    if (root.getValue() >= 10 && root.getValue() < 100) {
+        result = 1;
+    }
+
+    result += countInRange(root.getLeft());
+    result += countInRange(root.getRight());
+
+    return result;
+}
+
+public static int countLeafs(BinNode<Double> tree) { //O(n) //14
+    if (tree==null)
+    return 0;
+      if (tree.getLeft() == null && tree.getRight() == null)
+        return 1;
+
+    return countLeafs(tree.getLeft()) + countLeafs(tree.getRight());
+    
+}
+public static double twoSons(BinNode<Double> tree) { // O(n) //16
+    if (tree == null)
+        return 0;
+
+    double sum = 0;
+
+    if (tree.getLeft() != null && tree.getRight() != null) {
+        sum = tree.getValue();
+    }
+
+    sum += twoSons(tree.getLeft());
+    sum += twoSons(tree.getRight());
+
+    return sum;
+}
+public static int twoSonsNotLeaf(BinNode<Double> tree) { // O(n) //17
+    if (tree == null)
+        return 0;
+
+    double sum = 0;
+
+    if (tree.getLeft() != null && tree.getRight() != null) {
+        sum = tree.getValue();
+    }
+
+    sum += twoSons(tree.getLeft());
+    sum += twoSons(tree.getRight());
+
+    return sum;
+}
+
+
+	public static void main(String[] args) { 
+	    BinNode<Double> root = new BinNode<>(50.0);
+        root.setLeft(new BinNode<>(5.0));
+        root.setRight(new BinNode<>(120.0));
+
+        root.getLeft().setLeft(new BinNode<>(10.0));
+        root.getLeft().setRight(new BinNode<>(99.0));
+        root.getRight().setLeft(new BinNode<>(15.0));
+
+        int result = countInRange(root);
+        System.out.println(result);  // אמור להדפיס: 4
+        System.out.println(countLeafs(root));
+}
+}
+	    
